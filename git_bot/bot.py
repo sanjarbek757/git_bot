@@ -1,7 +1,7 @@
 import asyncio
 import os
-from aiogram import Bot, Dispatcher
-from aiogram.filters import CommandStart
+from aiogram import Bot, Dispatcher, types
+from aiogram.filters import CommandStart, Command
 from dotenv import load_dotenv
 from datetime import datetime
 
@@ -12,11 +12,16 @@ dp = Dispatcher()
 
 @dp.message(CommandStart())
 async def start_handler(message: types.Message):
-    await message.answer("Salom! ")
+    await message.answer("Salom!")
 
+@dp.message(Command("time"))
 async def time_handler(message: types.Message):
     now = datetime.now().strftime("%H:%M:%S")
     await message.answer(f"Hozirgi vaqt: {now}")
+
+@dp.message()
+async def echo_handler(message: types.Message):
+    await message.answer(message.text)
 
 async def main():
     await dp.start_polling(bot)
